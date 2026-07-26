@@ -6,6 +6,7 @@ const emptyForm = {
   name: '',
   description: '',
   price: '',
+  unit: 'adet',
   image: '',
   active: true,
   order: 1,
@@ -67,6 +68,7 @@ export default function AdminPage() {
       name: p.name,
       description: p.description || '',
       price: p.price,
+      unit: p.unit || 'adet',
       image: p.image || '',
       active: p.active,
       order: p.order,
@@ -111,6 +113,7 @@ export default function AdminPage() {
         name: form.name,
         description: form.description,
         price: Number(form.price),
+        unit: form.unit || 'adet',
         image: form.image,
         active: Boolean(form.active),
         order: Number(form.order),
@@ -258,6 +261,25 @@ export default function AdminPage() {
                 </label>
               </div>
               <label>
+                Birim
+                <select
+                  value={form.unit}
+                  onChange={(e) => setForm({ ...form, unit: e.target.value })}
+                  style={{
+                    width: '100%',
+                    border: '1px solid var(--line)',
+                    background: 'rgba(0, 0, 0, 0.22)',
+                    color: 'var(--ink)',
+                    borderRadius: '12px',
+                    padding: '0.7rem 0.8rem',
+                  }}
+                >
+                  <option value="adet">adet</option>
+                  <option value="kg">kg</option>
+                  <option value="borcam">borcam</option>
+                </select>
+              </label>
+              <label>
                 Açıklama
                 <textarea
                   value={form.description}
@@ -323,7 +345,9 @@ export default function AdminPage() {
                         <strong>{p.name}</strong>
                         <div style={{ color: 'var(--muted)', fontSize: '0.85rem' }}>{p.description}</div>
                       </td>
-                      <td>{formatPrice(p.price)}</td>
+                      <td>
+                        {formatPrice(p.price)} / {p.unit || 'adet'}
+                      </td>
                       <td>{p.order}</td>
                       <td>{p.active ? 'Aktif' : 'Pasif'}</td>
                       <td>

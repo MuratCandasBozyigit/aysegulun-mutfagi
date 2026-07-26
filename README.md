@@ -17,9 +17,9 @@ npm run dev
 
 - Site: http://localhost:5173  
 - API: http://localhost:3001  
-- Admin: http://localhost:5173/admin  
+- Admin: http://localhost:5173/admin (footer’da link yok; URL ile girilir)
 
-Varsayılan admin şifresi: `aysegul2026` (ilk girişte hash'lenir). Değiştirmek için `.env` içinde `ADMIN_PASSWORD` koyabilirsin.
+Admin şifresi `data/db.json` içinde **bcrypt hash** olarak tutulur (düz metin yok).
 
 ## Production
 

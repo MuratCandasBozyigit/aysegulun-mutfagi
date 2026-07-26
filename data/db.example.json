@@ -1,40 +1,114 @@
 {
   "products": [
     {
-      "id": "prd_manti",
-      "name": "Mantı",
-      "description": "El açması, siparişle hazırlanır. Kilo ile satış.",
-      "price": 350,
-      "image": "",
+      "id": "prd_sebit",
+      "name": "Şebit",
+      "description": "İnce, çıtır Kayseri şebiti.",
+      "price": 10,
+      "unit": "adet",
+      "image": "/uploads/sebit.jpg",
       "active": true,
       "order": 1
     },
     {
-      "id": "prd_icli",
-      "name": "İçli Köfte",
-      "description": "Ev usulü içli köfte, tepsi veya adet.",
-      "price": 40,
-      "image": "",
+      "id": "prd_acma_kete",
+      "name": "Açma kete",
+      "description": "Tereyağlı, kat kat ev usulü kete.",
+      "price": 30,
+      "unit": "adet",
+      "image": "/uploads/acma-kete.jpg",
       "active": true,
       "order": 2
     },
     {
-      "id": "prd_borek",
-      "name": "Su Böreği",
-      "description": "Taze su böreği, tepsi hesabı.",
-      "price": 450,
-      "image": "",
+      "id": "prd_patatesli_manti",
+      "name": "Patatesli mantı",
+      "description": "El açması patatesli mantı.",
+      "price": 300,
+      "unit": "kg",
+      "image": "/uploads/patatesli-manti.jpg",
       "active": true,
       "order": 3
     },
     {
-      "id": "prd_sarma",
-      "name": "Yaprak Sarma",
-      "description": "Zeytinyağlı yaprak sarma.",
-      "price": 400,
-      "image": "",
+      "id": "prd_kayseri_mantisi",
+      "name": "Kayseri mantısı",
+      "description": "Geleneksel Kayseri mantısı.",
+      "price": 600,
+      "unit": "kg",
+      "image": "/uploads/kayseri-mantisi.jpg",
       "active": true,
       "order": 4
+    },
+    {
+      "id": "prd_yaprak_sarmasi",
+      "name": "Yaprak sarması",
+      "description": "Zeytinyağlı yaprak sarma.",
+      "price": 450,
+      "unit": "kg",
+      "image": "/uploads/yaprak-sarmasi.jpg",
+      "active": true,
+      "order": 5
+    },
+    {
+      "id": "prd_tatli_kurabiye",
+      "name": "Tatlı kurabiye",
+      "description": "Ev yapımı tatlı kurabiye.",
+      "price": 450,
+      "unit": "kg",
+      "image": "/uploads/tatli-kurabiye.jpg",
+      "active": true,
+      "order": 6
+    },
+    {
+      "id": "prd_tuzlu_kurabiye",
+      "name": "Tuzlu kurabiye",
+      "description": "Çay yanına tuzlu kurabiye.",
+      "price": 350,
+      "unit": "kg",
+      "image": "/uploads/tuzlu-kurabiye.jpg",
+      "active": true,
+      "order": 7
+    },
+    {
+      "id": "prd_sutlu_tatli",
+      "name": "Sütlü tatlı",
+      "description": "Borcamda sütlü tatlı.",
+      "price": 500,
+      "unit": "borcam",
+      "image": "/uploads/sutlu-tatli.jpg",
+      "active": true,
+      "order": 8
+    },
+    {
+      "id": "prd_icli_kofte",
+      "name": "İçli köfte",
+      "description": "Kızarmış içli köfte.",
+      "price": 50,
+      "unit": "adet",
+      "image": "/uploads/icli-kofte.jpg",
+      "active": true,
+      "order": 9
+    },
+    {
+      "id": "prd_sulu_kofte",
+      "name": "Sulu köfte",
+      "description": "Ev usulü sulu köfte.",
+      "price": 850,
+      "unit": "kg",
+      "image": "/uploads/sulu-kofte.jpg",
+      "active": true,
+      "order": 10
+    },
+    {
+      "id": "prd_katmer",
+      "name": "Katmer",
+      "description": "İnce katlı, fıstıklı katmer.",
+      "price": 35,
+      "unit": "adet",
+      "image": "/uploads/katmer.jpg",
+      "active": true,
+      "order": 11
     }
   ],
   "settings": {

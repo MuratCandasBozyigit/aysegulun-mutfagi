@@ -1,3 +1,4 @@
+import './env.js'
 import express from 'express'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
@@ -65,6 +66,7 @@ function publicProduct(p) {
     name: p.name,
     description: p.description,
     price: p.price,
+    unit: p.unit || 'adet',
     image: p.image,
     active: p.active,
     order: p.order,
@@ -88,19 +90,12 @@ app.post('/api/auth/login', async (req, res) => {
   await db.read()
   const password = String(req.body?.password || '')
   const hash = db.data.settings.adminPasswordHash
-  const fallback = process.env.ADMIN_PASSWORD || 'aysegul2026'
 
-  let ok = false
-  if (hash) {
-    ok = await bcrypt.compare(password, hash)
-  } else {
-    ok = password === fallback
-    if (ok) {
-      db.data.settings.adminPasswordHash = await bcrypt.hash(password, 10)
-      await db.write()
-    }
+  if (!hash) {
+    return res.status(503).json({ error: 'Admin şifresi tanımlı değil' })
   }
 
+  const ok = await bcrypt.compare(password, hash)
   if (!ok) {
     return res.status(401).json({ error: 'Şifre hatalı' })
   }
@@ -132,7 +127,7 @@ app.get('/api/admin/products', requireAuth, async (_req, res) => {
 
 app.post('/api/admin/products', requireAuth, async (req, res) => {
   await db.read()
-  const { name, description, price, image, active, order } = req.body || {}
+  const { name, description, price, image, active, order, unit } = req.body || {}
   if (!name || price === undefined || price === null || price === '') {
     return res.status(400).json({ error: 'İsim ve fiyat zorunlu' })
   }
@@ -142,6 +137,7 @@ app.post('/api/admin/products', requireAuth, async (req, res) => {
     name: String(name).trim(),
     description: String(description || '').trim(),
     price: Number(price),
+    unit: String(unit || 'adet').trim() || 'adet',
     image: String(image || ''),
     active: active !== false,
     order: Number.isFinite(Number(order)) ? Number(order) : db.data.products.length + 1,
@@ -158,13 +154,14 @@ app.put('/api/admin/products/:id', requireAuth, async (req, res) => {
   if (idx === -1) return res.status(404).json({ error: 'Ürün bulunamadı' })
 
   const current = db.data.products[idx]
-  const { name, description, price, image, active, order } = req.body || {}
+  const { name, description, price, image, active, order, unit } = req.body || {}
 
   db.data.products[idx] = {
     ...current,
     name: name !== undefined ? String(name).trim() : current.name,
     description: description !== undefined ? String(description).trim() : current.description,
     price: price !== undefined ? Number(price) : current.price,
+    unit: unit !== undefined ? String(unit).trim() || 'adet' : current.unit || 'adet',
     image: image !== undefined ? String(image) : current.image,
     active: active !== undefined ? Boolean(active) : current.active,
     order: order !== undefined ? Number(order) : current.order,
