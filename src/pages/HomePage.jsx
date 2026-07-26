@@ -2,6 +2,41 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, formatPrice, waLink, telLink } from '../api'
 
+async function shareQr(qrImage) {
+  const title = "Ayşegül'ün Mutfağı"
+  const text = 'Sipariş için QR / iletişim'
+  const url = window.location.origin + '/#iletisim'
+
+  try {
+    if (qrImage && navigator.share && navigator.canShare) {
+      const res = await fetch(qrImage)
+      const blob = await res.blob()
+      const ext = blob.type.split('/')[1] || 'png'
+      const file = new File([blob], `aysegul-mutfak-qr.${ext}`, { type: blob.type || 'image/png' })
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title, text })
+        return
+      }
+    }
+    if (navigator.share) {
+      await navigator.share({ title, text, url: qrImage ? new URL(qrImage, window.location.origin).href : url })
+      return
+    }
+    const link = qrImage ? new URL(qrImage, window.location.origin).href : url
+    await navigator.clipboard.writeText(link)
+    alert('QR linki panoya kopyalandı')
+  } catch (err) {
+    if (err?.name === 'AbortError') return
+    try {
+      const link = qrImage ? new URL(qrImage, window.location.origin).href : url
+      await navigator.clipboard.writeText(link)
+      alert('QR linki panoya kopyalandı')
+    } catch {
+      alert('Paylaşım desteklenmiyor')
+    }
+  }
+}
+
 export default function HomePage() {
   const [products, setProducts] = useState([])
   const [settings, setSettings] = useState(null)
@@ -113,13 +148,22 @@ export default function HomePage() {
                 ) : null}
               </div>
             </div>
-            <div className="qr-wrap">
+            <button
+              type="button"
+              className="qr-wrap"
+              disabled={!settings?.qrImage}
+              onClick={() => settings?.qrImage && shareQr(settings.qrImage)}
+              aria-label="QR kodunu paylaş"
+            >
               {settings?.qrImage ? (
-                <img src={settings.qrImage} alt="Sipariş QR kodu" />
+                <>
+                  <img src={settings.qrImage} alt="Sipariş QR kodu" />
+                  <span className="qr-hint">Paylaşmak için dokun</span>
+                </>
               ) : (
                 <span>QR kod admin panelinden yüklenecek</span>
               )}
-            </div>
+            </button>
           </div>
         </section>
       </main>
