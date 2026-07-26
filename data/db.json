@@ -1,0 +1,48 @@
+{
+  "products": [
+    {
+      "id": "prd_manti",
+      "name": "Mantı",
+      "description": "El açması, siparişle hazırlanır. Kilo ile satış.",
+      "price": 350,
+      "image": "",
+      "active": true,
+      "order": 1
+    },
+    {
+      "id": "prd_icli",
+      "name": "İçli Köfte",
+      "description": "Ev usulü içli köfte, tepsi veya adet.",
+      "price": 40,
+      "image": "",
+      "active": true,
+      "order": 2
+    },
+    {
+      "id": "prd_borek",
+      "name": "Su Böreği",
+      "description": "Taze su böreği, tepsi hesabı.",
+      "price": 450,
+      "image": "",
+      "active": true,
+      "order": 3
+    },
+    {
+      "id": "prd_sarma",
+      "name": "Yaprak Sarma",
+      "description": "Zeytinyağlı yaprak sarma.",
+      "price": 400,
+      "image": "",
+      "active": true,
+      "order": 4
+    }
+  ],
+  "settings": {
+    "qrImage": "",
+    "phones": {
+      "whatsapp": "905551112233",
+      "call": "905551112233"
+    },
+    "adminPasswordHash": ""
+  }
+}
